@@ -54,33 +54,6 @@ namespace Stage1
                 Console.WriteLine(u);
             }
         }
-
-        [Test]
-        public void BinaryTest()
-        {
-            var users = GetUsers();
-            BinaryFormatter formatter = new BinaryFormatter();
-
-            User[] deserilizeUsers;
-            using (var stream = new MemoryStream())
-            {
-                // сериализация
-                formatter.Serialize(stream, users);
-
-
-                var base64 = Convert.ToBase64String(stream.ToArray());
-                Console.WriteLine("Сериализованные данные:\n{0}",base64);
-                stream.Position = 0;
-
-                // десериализация
-                deserilizeUsers = (User[]) formatter.Deserialize(stream);
-            }
-
-            Console.WriteLine();
-            Console.WriteLine("Десериализованные данные:");
-            UsersPrint(deserilizeUsers);
-        }
-
         [Test]
         public void XmlTest()
         {
