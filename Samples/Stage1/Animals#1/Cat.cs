@@ -1,5 +1,5 @@
 using System;
-namespace Stage1.Animals;
+namespace Stage1.Animals_1;
 
 public class Cat : Animal
 {
